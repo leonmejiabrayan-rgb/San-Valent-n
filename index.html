@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desde aquel 14 ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:#5b0f2f;
+    font-family:'Georgia', serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    transition:1.2s;
+}
+
+.glow{
+    background: radial-gradient(circle at center, #ff4d88 0%, #5b0f2f 60%);
+    box-shadow: 0 0 150px #ff85a2 inset;
+}
+
+.envelope{
+    position:relative;
+    width:390px;
+    height:270px;
+    background:#7a163a;
+    cursor:pointer;
+    transition:1s;
+}
+
+.flap{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#8e1c45;
+    clip-path: polygon(0 0, 50% 55%, 100% 0);
+    transform-origin: top;
+    transition:1s;
+}
+
+.letter{
+    position:absolute;
+    width:94%;
+    height:94%;
+    background:#fff8f2;
+    color:#5b0f2f;
+    top:3%;
+    left:3%;
+    padding:20px;
+    box-sizing:border-box;
+    text-align:center;
+    transform: translateY(100%);
+    transition:1s;
+    overflow:auto;
+    border-radius:12px;
+}
+
+.open .flap{
+    transform: rotateX(180deg);
+}
+
+.open .letter{
+    transform: translateY(0);
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    margin:10px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+}
+
+#yes{
+    background:#5b0f2f;
+    color:white;
+}
+
+#yes:hover{
+    transform:scale(1.1);
+}
+
+#no{
+    background:#aaa;
+    position:absolute;
+}
+
+#final{
+    display:none;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+.decor{
+    position:absolute;
+    font-size:35px;
+}
+
+.t1{top:10px;left:15px;}
+.t2{bottom:15px;right:15px;}
+.snoopy{bottom:10px;left:10px;font-size:45px;}
+
+#player{
+    position:absolute;
+    bottom:0;
+    right:0;
+    width:1px;
+    height:1px;
+    opacity:0.01;
+}
+</style>
+</head>
+
+<body>
+
+<div class="decor t1">🌷</div>
+<div class="decor t2">🌷</div>
+<div class="decor snoopy">🐶</div>
+
+<div class="envelope" onclick="openLetter()">
+    <div class="flap"></div>
+
+    <div class="letter">
+        <h2>Para la niña que es mi vértigo 🌙</h2>
+
+        <p>
+        Hay días que pasan sin dejar huella…
+        y hay días que te cambian la vida para siempre.
+        </p>
+
+        <p>
+        El 14 del año pasado no fue un día cualquiera.
+        Fue el día que empezó todo.
+        </p>
+
+        <p>
+        Nuestra primera cita.
+        La mejor cita de mi vida.
+        El momento exacto en el que mi corazón decidió que eras tú.
+        </p>
+
+        <p>
+        Si pudiera volver a vivir un solo día,
+        volvería a ese 14.
+        A los nervios.
+        A las miradas.
+        A la forma en la que el mundo parecía más ligero cuando estabas frente a mí.
+        </p>
+
+        <p>
+        Ese día no solo salí contigo…
+        ese día empezó la historia más bonita que he vivido.
+        </p>
+
+        <p>
+        Desde entonces, todo cambió.
+        La luna se ve distinta.
+        Las canciones significan más.
+        Los tulipanes tienen tu nombre.
+        </p>
+
+        <p>
+        Eres mi lugar seguro,
+        pero también el riesgo más hermoso que he decidido tomar.
+        </p>
+
+        <p>
+        Y si el mundo algún día se vuelve caótico,
+        quiero que recuerdes algo:
+        desde aquel 14,
+        mi corazón eligió quedarse.
+        </p>
+
+        <h3>Hoy quiero volver a elegirte…</h3>
+
+        <h3>¿Quieres ser mi San Valentín? 💖</h3>
+
+        <button id="yes">Sí 💕</button>
+        <button id="no">No 🙈</button>
+
+        <div id="final">
+            Entonces que suene nuestra canción…
+            que el mundo se ilumine…
+            y que esta historia que empezó aquel 14
+            nunca deje de escribirse ❤️
+        </div>
+    </div>
+</div>
+
+<iframe id="player"
+src=""
+allow="autoplay"
+allowfullscreen>
+</iframe>
+
+<script>
+
+function openLetter(){
+    document.querySelector(".envelope").classList.toggle("open");
+}
+
+const noBtn = document.getElementById("no");
+
+noBtn.addEventListener("mouseover", function(){
+    noBtn.style.top = Math.random() * 220 + "px";
+    noBtn.style.left = Math.random() * 220 + "px";
+});
+
+document.getElementById("yes").addEventListener("click", function(){
+
+    document.getElementById("final").style.display = "block";
+
+    document.body.classList.add("glow");
+
+    document.getElementById("player").src =
+    "https://www.youtube.com/embed/4mKXv3KkO5A?autoplay=1";
+});
+</script>
+
+</body>
+</html>
